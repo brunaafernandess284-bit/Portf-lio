@@ -56,10 +56,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:
 .bar .li svg{width:16px;height:16px;color:#fff}
 .bar .li svg rect{fill:none}
 .bar .li:hover{background:#004182}
-.bar.mini{position:fixed;animation:barin .45s cubic-bezier(.2,.8,.2,1)}
-.bar.mini>a:first-child,.bar.mini nav{box-shadow:0 4px 14px #4b0f1f26}
-.bar.mini .li{box-shadow:0 4px 14px #0a66c240}
-@keyframes barin{from{transform:translateY(-100%)}to{transform:none}}
 .totop{position:fixed;left:16px;bottom:16px;z-index:20;width:44px;height:44px;border-radius:50%;border:0;background:var(--wine);color:var(--bg);font-size:18px;cursor:pointer;opacity:0;transition:opacity .3s}
 .totop.on{opacity:1}
 @media(max-width:560px){.bar{grid-template-columns:1fr auto}.bar nav{display:none}}
@@ -382,8 +378,7 @@ const about=$('#sobre');
 const floatP=()=>{const r=about.getBoundingClientRect();pols.forEach((p,i)=>{p.style.transform=`translateY(${(-r.top)*(+p.dataset.s)}px) ${base[i]}`})};
 
 const tt=$('#totop');
-const bar=document.querySelector('.bar');const nm=bar.querySelector('a');
-const onScroll=()=>{sizeCard();tt.classList.toggle('on',scrollY>innerHeight);const lim=home.hidden?60:intro.offsetHeight-innerHeight*0.6;const m=scrollY>lim;if(m!==bar.classList.contains('mini'))bar.classList.toggle('mini',m)};
+const onScroll=()=>{sizeCard();tt.classList.toggle('on',scrollY>innerHeight)};
 let tick=false;
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{onScroll();tick=false})}},{passive:true});
 addEventListener('resize',onScroll);
