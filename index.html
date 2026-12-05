@@ -56,12 +56,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:
 .bar .li svg{width:16px;height:16px;color:#fff}
 .bar .li svg rect{fill:none}
 .bar .li:hover{background:#004182}
-.bar.mini{position:fixed;background:#4b0f1ff2;backdrop-filter:blur(8px);padding:8px max(4vw,16px);box-shadow:0 6px 20px #0000002e;animation:barin .45s cubic-bezier(.2,.8,.2,1)}
-.bar.mini>a:first-child,.bar.mini nav{background:transparent;padding:4px 0;color:#fbe1ec;backdrop-filter:none}
-.bar.mini>a:first-child{font-family:"Mrs Saint Delafield",cursive;font-size:34px;line-height:1;padding:0;color:#f6b9d3}
-.bar.mini nav a{color:#fbe1ec}
-.bar.mini nav a:hover{color:#fff}
-.bar.mini .li{padding:5px 12px}
+.bar.mini{position:fixed;animation:barin .45s cubic-bezier(.2,.8,.2,1)}
+.bar.mini>a:first-child,.bar.mini nav{box-shadow:0 4px 14px #4b0f1f26}
+.bar.mini .li{box-shadow:0 4px 14px #0a66c240}
 @keyframes barin{from{transform:translateY(-100%)}to{transform:none}}
 .totop{position:fixed;left:16px;bottom:16px;z-index:20;width:44px;height:44px;border-radius:50%;border:0;background:var(--wine);color:var(--bg);font-size:18px;cursor:pointer;opacity:0;transition:opacity .3s}
 .totop.on{opacity:1}
@@ -386,7 +383,7 @@ const floatP=()=>{const r=about.getBoundingClientRect();pols.forEach((p,i)=>{p.s
 
 const tt=$('#totop');
 const bar=document.querySelector('.bar');const nm=bar.querySelector('a');
-const onScroll=()=>{sizeCard();tt.classList.toggle('on',scrollY>innerHeight);const lim=home.hidden?60:intro.offsetHeight-innerHeight*0.6;const m=scrollY>lim;if(m!==bar.classList.contains('mini')){bar.classList.toggle('mini',m);nm.textContent=m?'Bruna':'Bruna Fernandes'}};
+const onScroll=()=>{sizeCard();tt.classList.toggle('on',scrollY>innerHeight);const lim=home.hidden?60:intro.offsetHeight-innerHeight*0.6;const m=scrollY>lim;if(m!==bar.classList.contains('mini'))bar.classList.toggle('mini',m)};
 let tick=false;
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{onScroll();tick=false})}},{passive:true});
 addEventListener('resize',onScroll);
